@@ -1,0 +1,38 @@
+display_information:
+  name: Tenex Huddle Transcriber
+  description: Automatically transcribe Slack huddles with AI-powered summaries
+  background_color: "#2c2d30"
+features:
+  bot_user:
+    display_name: Tenex Huddle Bot
+    always_online: false
+  slash_commands:
+    - command: /transcribe-huddle
+      description: Start transcribing the current huddle
+      usage_hint: Use in any channel during a huddle
+oauth_config:
+  scopes:
+    bot:
+      - channels:read
+      - channels:history
+      - chat:write
+      - users:read
+      - calls:read
+      - files:write
+    user:
+      - channels:read
+      - users:read
+settings:
+  event_subscriptions:
+    request_url: https://your-domain.com/api/v1/slack-bot/webhooks/slack/events/
+    bot_events:
+      - call_started
+      - call_ended
+      - message.channels
+  interactivity:
+    is_enabled: true
+    request_url: https://your-domain.com/api/v1/slack-bot/webhooks/slack/interactive/
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
+
